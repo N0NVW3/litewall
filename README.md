@@ -24,16 +24,6 @@ An ultra-lightweight **Static & Live Wallpaper Engine + Desktop Overlays** for W
 - Windows 10 / Windows 11 (64-bit)
 - [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)
 
-## Build From Source
-
-```powershell
-.\build_release.ps1
-```
-
-This builds `LiteWall.csproj`, packages `Installer\LiteWallApp.zip`, and publishes the single-file installer to `Setup\LiteWall_Setup.exe`.
-
-To clean build artifacts before backing up source code, run `Clean_For_Backup.bat`.
-
 ## Developer & Support
 
 - **Developer:** NoName
@@ -41,4 +31,7 @@ To clean build artifacts before backing up source code, run `Clean_For_Backup.ba
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+**All Rights Reserved © 2026 NoName** — see [LICENSE](LICENSE).
+
+- **LiteWall_Setup.exe (Installer / App):** Free to download and use for personal use.
+- **Source Code:** Proprietary — copying, modifying, or redistributing the source code without permission is not permitted.
