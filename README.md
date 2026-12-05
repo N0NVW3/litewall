@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Wave Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ec4899&height=200&section=header&text=LiteWall%20Studio&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Ultra-Lightweight%20Wallpaper%20Engine%20%26%20Desktop%20Overlays&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ec4899&height=200&section=header&text=LiteWall&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Ultra-Lightweight%20Wallpaper%20Engine%20%26%20Desktop%20Overlays&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/N0NVW3">
@@ -20,9 +20,9 @@
 
 ---
 
-## ✨ What is LiteWall Studio?
+## ✨ What is LiteWall?
 
-**LiteWall Studio** is a next-gen, ultra-lightweight **Static & Live Wallpaper Engine + Desktop Overlays** suite for Windows 10 and 11 — crafted to give your desktop a clean, dynamic setup without draining CPU, GPU, or battery.
+**LiteWall** is a next-gen, ultra-lightweight **Static & Live Wallpaper Engine + Desktop Overlays** suite for Windows 10 and 11 — crafted to give your desktop a clean, dynamic setup without draining CPU, GPU, or battery.
 
 ---
 
