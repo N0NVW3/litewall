@@ -1,0 +1,22 @@
+# Build & Publish Outputs
+bin/
+obj/
+Setup/
+_stage/
+Release/
+Installer/bin/
+Installer/obj/
+Installer/LiteWallApp.zip
+Installer/LiteWallSetup.iss
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Temp / Local
+.appdata/
+*.log
