@@ -1,19 +1,19 @@
 <div align="center">
 
 <!-- Animated Wave Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ec4899&height=200&section=header&text=LiteWall&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Ultra-Lightweight%20Wallpaper%20Engine%20%26%20Desktop%20Overlays&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ec4899&height=200&section=header&text=LiteWall&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Ultra-Lightweight%20Wallpaper%20Engine%20for%20Windows%20%26%20Android&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/N0NVW3">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=650&lines=0%25+GPU+Static+Wallpapers+%E2%9A%A1;Hardware-Accelerated+Live+Wallpapers+%F0%9F%8E%AC;Live+Audio+Spectrum+%26+Desktop+Overlays+%F0%9F%8E%B5;Built+for+Windows+10+%26+11+by+NoName+%F0%9F%9A%80" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=680&lines=0%25+GPU+Static+Wallpapers+%E2%9A%A1;Hardware-Accelerated+Live+Wallpapers+%F0%9F%8E%AC;Live+Audio+Spectrum+%26+Desktop+Overlays+%F0%9F%8E%B5;Now+Available+for+Windows+10%2F11+%26+Android+%F0%9F%93%B1" alt="Typing SVG" />
 </a>
 
 <br/>
 
 <!-- Animated / Sleek Badges -->
-![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-6366F1?style=for-the-badge&logo=windows11&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-6366F1?style=for-the-badge&logo=windows11&logoColor=white)
+![Android](https://img.shields.io/badge/Android-8.0%2B-10B981?style=for-the-badge&logo=android&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-v1.0.0-8B5CF6?style=for-the-badge&logo=semanticrelease&logoColor=white)
-![Engine](https://img.shields.io/badge/Usage-Ultra--Low%20CPU%2FGPU-10B981?style=for-the-badge&logo=speedtest&logoColor=white)
 ![Developer](https://img.shields.io/badge/Dev-NoName-EC4899?style=for-the-badge&logo=github&logoColor=white)
 
 </div>
@@ -22,11 +22,20 @@
 
 ## ✨ What is LiteWall?
 
-**LiteWall** is a next-gen, ultra-lightweight **Static & Live Wallpaper Engine + Desktop Overlays** suite for Windows 10 and 11 — crafted to give your desktop a clean, dynamic setup without draining CPU, GPU, or battery.
+**LiteWall** is a next-gen, ultra-lightweight **Static & Live Wallpaper Engine** for **Windows 10/11** and **Android 8.0+** — crafted to give your desktop and phone a clean, dynamic setup without draining CPU, GPU, or battery.
 
 ---
 
-## 🚀 Key Features
+## 📦 Downloads
+
+| Platform | Package | Release Tag |
+| :--- | :--- | :--- |
+| 🪟 **Windows 10 / 11** | [`LiteWall_Setup.exe`](https://github.com/N0NVW3/LiteWall/releases/latest/download/LiteWall_Setup.exe) | `v1.0.0` |
+| 📱 **Android 8.0+** | [`LiteWall_v1.0.0.apk`](https://github.com/N0NVW3/LiteWall/releases/download/android-v1.0.0/LiteWall_v1.0.0.apk) | `android-v1.0.0` |
+
+---
+
+## 🚀 Windows Features
 
 <table>
   <tr>
@@ -53,7 +62,34 @@
 
 ---
 
-## 🎨 Desktop Overlays
+## 📱 LiteWall Mobile (Android)
+
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🎞️ OpenGL ES 2.0 Live Engine</h3>
+      Hardware-decoded MP4/WebM wallpapers with direct <b>touch-drag Left ↔ Right framing</b> on the Set Wallpaper screen.
+    </td>
+    <td width="50%">
+      <h3>📐 3D Tilt Motion Parallax</h3>
+      Tracks phone tilt smoothly to shift your live wallpaper in real time, with automatic Battery Saver pause.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🖼️ Static & Saved Library</h3>
+      Apply to Home, Lock Screen, or Both — picked and URL wallpapers stay saved in your personal gallery with 1-tap remove.
+    </td>
+    <td width="50%">
+      <h3>🔗 URL Cache & Auto-Updater</h3>
+      Download images/videos from direct links, clear cached URL downloads anytime, and check Android-only GitHub updates.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🎨 Desktop Overlays (Windows)
 
 Independent, draggable, opacity-adjustable, click-through-ready desktop widgets:
 
@@ -69,7 +105,7 @@ Independent, draggable, opacity-adjustable, click-through-ready desktop widgets:
 ## 🖤 System Tray & Auto-Updates
 
 - Minimizes cleanly to the **System Tray** with live CPU/RAM telemetry.
-- Automatic background update checker so you always stay on the latest release.
+- Separate background update checkers for **Windows (`LiteWall_Setup.exe`)** and **Android (`android-v*`)** releases.
 
 ---
 
@@ -91,7 +127,7 @@ Independent, draggable, opacity-adjustable, click-through-ready desktop widgets:
 
 **All Rights Reserved © 2026 NoName** — see [LICENSE](LICENSE).
 
-- ✅ **`LiteWall_Setup.exe`:** Free to download and use for personal use.
+- ✅ **`LiteWall_Setup.exe` & `LiteWall_v1.0.0.apk`:** Free to download and use for personal use.
 - 🔒 **Source Code:** Proprietary — copying, modifying, or redistributing the source code without permission is not permitted.
 
 <!-- Animated Wave Footer -->
