@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiteWall — Ultra-Lightweight Wallpaper Engine &amp; Desktop Overlays</title>
+  <meta name="description" content="Ultra-lightweight Static & Live Wallpaper Engine + Desktop Overlays for Windows 10 and 11 by NoName." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-card: rgba(18, 22, 36, 0.72);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(139, 92, 246, 0.45);
+      --text: #f8fafc;
+      --text-sec: #94a3b8;
+      --text-muted: #64748b;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --cyan: #22d3ee;
+      --green: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Aurora Orbs */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.22;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; background: var(--indigo); top: -160px; left: -120px; }
+    .orb-2 { width: 480px; height: 480px; background: var(--pink); bottom: -160px; right: -100px; animation-delay: -6s; }
+    .orb-3 { width: 380px; height: 380px; background: var(--cyan); top: 40%; left: 55%; opacity: 0.12; animation-delay: -11s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 15, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--pink));
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--text-sec);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--violet) 55%, var(--pink));
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(236, 72, 153, 0.42);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, #fff 10%, #a78bfa 55%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: 1.12rem;
+      color: var(--text-sec);
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 54px;
+    }
+
+    /* Interactive Desktop Preview Mockup */
+    .desktop-stage {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      height: 440px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.32), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.25), transparent 55%),
+        linear-gradient(145deg, #0b1020 0%, #090c16 100%);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(7, 9, 15, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .stage-dots { display: flex; gap: 7px; }
+    .stage-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+    .stage-label { font-size: 0.78rem; color: var(--text-sec); font-family: 'JetBrains Mono', monospace; }
+
+    .widget-watch {
+      position: absolute;
+      top: 76px;
+      right: 34px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background: rgba(13, 15, 24, 0.82);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      backdrop-filter: blur(14px);
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .watch-time { font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+    .watch-sec { font-size: 1.1rem; color: #a78bfa; font-weight: 700; margin-left: 4px; }
+    .watch-date { font-size: 0.85rem; color: #cbd5e1; margin-top: 6px; }
+    .watch-cpu { font-size: 0.75rem; color: #38bdf8; font-weight: 700; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+
+    .widget-display {
+      position: absolute;
+      top: 90px;
+      left: 40px;
+      text-align: left;
+    }
+    .disp-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .disp-line {
+      width: 96px;
+      height: 3px;
+      border-radius: 2px;
+      margin: 8px 0;
+      background: linear-gradient(90deg, transparent, #a78bfa, #ec4899, transparent);
+    }
+    .disp-sub { font-size: 0.78rem; letter-spacing: 0.16em; color: #cbd5e1; font-weight: 600; }
+
+    .widget-focus {
+      position: absolute;
+      bottom: 34px;
+      left: 40px;
+      width: 245px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 17, 30, 0.85);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      text-align: left;
+    }
+    .focus-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-family: 'JetBrains Mono', monospace; color: #f472b6; font-weight: 700; margin-bottom: 6px; }
+    .focus-clock { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+    .focus-note { font-size: 0.78rem; color: #cbd5e1; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    .widget-spectrum {
+      position: absolute;
+      bottom: 34px;
+      right: 34px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: rgba(9, 12, 22, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+    .spec-head { display: flex; justify-content: space-between; gap: 22px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #c4b5fd; margin-bottom: 10px; }
+    .spec-live { color: var(--green); }
+    .spec-bars { display: flex; align-items: flex-end; gap: 5px; height: 48px; }
+    .spec-bar {
+      width: 7px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--pink), var(--indigo));
+      transition: height 0.12s ease;
+    }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .sec-head { text-align: center; margin-bottom: 48px; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .sec-head p { color: var(--text-sec); max-width: 560px; margin: 0 auto; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.93rem; color: var(--text-sec); }
+
+    /* Interactive Overlays Tabs */
+    .overlay-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-sec);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: var(--violet);
+      color: #fff;
+    }
+    .overlay-detail {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+    }
+    .style-chips {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* Developer Card */
+    .dev-card {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      text-align: left;
+    }
+    .pfp-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--pink));
+      flex-shrink: 0;
+    }
+    .pfp-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0b0e17;
+    }
+    .dev-info { flex: 1; min-width: 240px; }
+    .dev-info h3 { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .dev-badge {
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c4b5fd;
+      letter-spacing: 0.06em;
+    }
+    .dev-info p { color: var(--text-sec); margin: 6px 0 16px; font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: #a78bfa; text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .desktop-stage { height: 480px; }
+      .widget-display { left: 20px; top: 68px; }
+      .widget-watch { right: 20px; top: 180px; }
+      .widget-focus { left: 20px; bottom: 95px; width: 210px; }
+      .widget-spectrum { right: 20px; bottom: 20px; }
+      .dev-card { text-align: center; }
+      .dev-info h3 { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">LW</span>
+        <span>LiteWall</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#overlays">Overlays</a>
+        <a href="#developer">Developer</a>
+      </div>
+      <a href="https://github.com/N0NVW3/LiteWall/releases/latest/download/LiteWall_Setup.exe" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">
+        ⬇ Download v1.0.0
+      </a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill-tag">
+        <span class="pill-dot"></span>
+        Windows 10 &amp; 11 • Zero-Lag Engine
+      </div>
+      <h1>Your Desktop, <span class="grad-text">Alive &amp; Ultra-Light</span></h1>
+      <p class="hero-sub">
+        A high-performance Static &amp; Live Wallpaper Engine with built-in Desktop Overlays — built for near-zero CPU, 0% GPU on static, and effortless multi-monitor control.
+      </p>
+      <div class="hero-cta">
+        <a href="https://github.com/N0NVW3/LiteWall/releases/latest/download/LiteWall_Setup.exe" class="btn btn-primary">
+          ⬇ Download LiteWall Setup (Free)
+        </a>
+        <a href="https://github.com/N0NVW3/LiteWall" target="_blank" rel="noopener" class="btn btn-ghost">
+          ★ View on GitHub
+        </a>
+      </div>
+
+      <!-- Live Interactive Desktop Stage -->
+      <div class="desktop-stage">
+        <div class="stage-topbar">
+          <div class="stage-dots"><span></span><span></span><span></span></div>
+          <div class="stage-label">LiteWall Desktop Preview • Live Overlays</div>
+          <div class="stage-label" style="color: #10b981;">● 0.0% Idle CPU</div>
+        </div>
+
+        <div class="widget-display">
+          <div class="disp-title">PURE FOCUS</div>
+          <div class="disp-line"></div>
+          <div class="disp-sub">CREATE • INSPIRE • REPEAT</div>
+        </div>
+
+        <div class="widget-watch">
+          <div>
+            <span class="watch-time" id="liveTime">11:48</span>
+            <span class="watch-sec" id="liveSec">:00</span>
+          </div>
+          <div class="watch-date" id="liveDate">Sunday, Dec 06</div>
+          <div class="watch-cpu">CPU 0.4%</div>
+        </div>
+
+        <div class="widget-focus">
+          <div class="focus-top">
+            <span>⏱ FOCUS &amp; NOTE</span>
+            <span>READY</span>
+          </div>
+          <div class="focus-clock">25:00</div>
+          <div class="focus-note">Stay focused. Build great things.</div>
+        </div>
+
+        <div class="widget-spectrum">
+          <div class="spec-head">
+            <span>🎵 AUDIO SPECTRUM</span>
+            <span class="spec-live">LIVE</span>
+          </div>
+          <div class="spec-bars" id="specBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="sec-head">
+        <h2>Engineered for <span class="grad-text">Zero Bloat</span></h2>
+        <p>Every feature is built natively on Windows APIs so your games and apps never slow down.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🖼️</div>
+          <h3>0% GPU Static Wallpapers</h3>
+          <p>Native Windows desktop integration with per-monitor support, crisp multi-DPI scaling, and Windows Lock Screen customization.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>Hardware-Decoded Live</h3>
+          <p>Smooth Media Foundation video playback behind desktop icons — run different live wallpapers on every monitor simultaneously.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Smart Auto-Pause</h3>
+          <p>Automatically pauses live video when a fullscreen or maximized app opens, on battery power, or when your PC locks.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔗</div>
+          <h3>URL Wallpapers &amp; Slideshow</h3>
+          <p>Paste image or video URLs directly, or enable randomized Auto-Slideshow rotation on your custom timer.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Instant Priority Startup</h3>
+          <p>Launches straight into the System Tray at Windows logon and frees UI memory automatically when closed.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Built-In Auto-Updater</h3>
+          <p>Automatically checks GitHub Releases and updates LiteWall seamlessly while keeping all your settings intact.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlays Showcase -->
+    <section id="overlays">
+      <div class="sec-head">
+        <h2>Modular <span class="grad-text">Desktop Overlays</span></h2>
+        <p>Drag anywhere on screen, adjust opacity, enable click-through, and combine freely.</p>
+      </div>
+
+      <div class="overlay-tabs">
+        <button class="tab-btn active" onclick="showOverlay('watch', this)">⌚ Desktop Watch</button>
+        <button class="tab-btn" onclick="showOverlay('spectrum', this)">🎵 Audio Spectrum</button>
+        <button class="tab-btn" onclick="showOverlay('focus', this)">⏱ Focus &amp; Note</button>
+        <button class="tab-btn" onclick="showOverlay('display', this)">✨ Display Text</button>
+      </div>
+
+      <div class="overlay-detail" id="overlayDetail">
+        <h3 id="ovTitle">⌚ Desktop Watch</h3>
+        <p id="ovDesc" style="color: var(--text-sec); margin-top: 8px;">
+          Lightweight 1-second clock overlay with toggleable seconds, date, and live CPU usage.
+        </p>
+        <div class="style-chips" id="ovChips">
+          <span class="chip">Modern Digital</span>
+          <span class="chip">Glass Pill</span>
+          <span class="chip">Minimal Typography</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer -->
+    <section id="developer">
+      <div class="sec-head">
+        <h2>Built by <span class="grad-text">NoName</span></h2>
+        <p>Free setup installer for personal use • Source code All Rights Reserved.</p>
+      </div>
+
+      <div class="dev-card">
+        <div class="pfp-ring">
+          <img src="https://github.com/N0NVW3.png" alt="NoName Avatar" />
+        </div>
+        <div class="dev-info">
+          <h3>NoName <span class="dev-badge">DEVELOPER</span></h3>
+          <p>Creator &amp; Maintainer of LiteWall. Need support, bug reports, or new releases? Visit GitHub.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://github.com/N0NVW3" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.88rem;">
+              GitHub Profile (N0NVW3)
+            </a>
+            <a href="https://github.com/N0NVW3/LiteWall/releases" target="_blank" rel="noopener" class="btn btn-ghost" style="padding: 9px 18px; font-size: 0.88rem;">
+              All Releases
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      LiteWall v1.0.0 • All Rights Reserved © 2026 <a href="https://github.com/N0NVW3" target="_blank" rel="noopener">NoName</a> • Setup Free for Personal Use
+    </div>
+  </footer>
+
+  <script>
+    // Live clock on hero preview
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours() % 12 || 12).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveTime').textContent = `${h}:${m}`;
+      document.getElementById('liveSec').textContent = `:${s}`;
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'short', day: '2-digit'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Animated Audio Spectrum bars
+    const specContainer = document.getElementById('specBars');
+    const bars = [];
+    for (let i = 0; i < 16; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'spec-bar';
+      bar.style.height = '12px';
+      specContainer.appendChild(bar);
+      bars.push(bar);
+    }
+    let phase = 0;
+    setInterval(() => {
+      phase += 0.35;
+      bars.forEach((b, idx) => {
+        const wave = 0.5 + 0.5 * Math.sin(phase + idx * 0.55);
+        const bell = 1 - 0.35 * Math.abs((idx - 7.5) / 7.5);
+        const h = 8 + Math.round(wave * bell * 38);
+        b.style.height = `${h}px`;
+      });
+    }, 90);
+
+    // Overlay tabs data
+    const overlayData = {
+      watch: {
+        title: '⌚ Desktop Watch',
+        desc: 'Lightweight 1-second clock overlay with toggleable seconds, date, and live CPU usage.',
+        chips: ['Modern Digital', 'Glass Pill', 'Minimal Typography']
+      },
+      spectrum: {
+        title: '🎵 Audio Spectrum Visualizer',
+        desc: 'Real-time stereo music visualizer powered by Windows WASAPI peak metering — sleeps at ~0% CPU when silent.',
+        chips: ['Neon Bars', 'Dynamic Island Pill', 'Mirror Horizon (No Box)', 'Beat Pulse Rings']
+      },
+      focus: {
+        title: '⏱ Focus Timer & Glass Note',
+        desc: 'Built-in Pomodoro countdown timer with Start/Pause/Reset controls and an aesthetic desktop sticky note.',
+        chips: ['Custom Minutes', 'Live Widget Controls', 'Sticky Glass Note']
+      },
+      display: {
+        title: '✨ Display Text',
+        desc: 'Custom hero typography & subtext floating cleanly on your desktop wallpaper.',
+        chips: ['Modern Hero', 'Editorial Serif', 'Glass Pill Banner']
+      }
+    };
+
+    function showOverlay(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = overlayData[key];
+      document.getElementById('ovTitle').textContent = data.title;
+      document.getElementById('ovDesc').textContent = data.desc;
+      document.getElementById('ovChips').innerHTML = data.chips.map(c => `<span class="chip">${c}</span>`).join('');
+    }
+  </script>
+</body>
+</html>
