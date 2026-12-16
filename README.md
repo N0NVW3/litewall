@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Wave Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366f1,50:8b5cf6,100:ec4899&height=200&section=header&text=LiteWall&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Ultra-Lightweight%20Wallpaper%20Engine%20for%20Windows%20%26%20Android&descAlignY=60&descSize=16&animation=fadeIn" width="100%" />
+<h1>✨ LiteWall</h1>
+<p><b>Ultra-Lightweight Static & Live Wallpaper Engine for Windows 10/11 & Android 8.0+</b></p>
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/N0NVW3">
@@ -129,6 +129,3 @@ Independent, draggable, opacity-adjustable, click-through-ready desktop widgets:
 
 - ✅ **`LiteWall_Setup.exe` & `LiteWall_v1.0.0.apk`:** Free to download and use for personal use.
 - 🔒 **Source Code:** Proprietary — copying, modifying, or redistributing the source code without permission is not permitted.
-
-<!-- Animated Wave Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,50:8b5cf6,100:6366f1&height=100&section=footer" width="100%" />
