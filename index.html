@@ -631,7 +631,7 @@
 
       <div class="mobile-banner">
         <div class="mobile-info">
-          <h3>📱 LiteWall Mobile (v1.0.0)</h3>
+          <h3>📱 LiteWall Mobile (<span id="android-version">v1.0.0</span>)</h3>
           <p>Apply static wallpapers to Home/Lock/Both, run smooth OpenGL ES 2.0 live videos, frame wide videos with touch-drag, and tilt your phone for 3D motion parallax.</p>
           <div class="mobile-grid">
             <div class="mobile-feat">🎞️ OpenGL ES 2.0 Live Engine</div>
@@ -641,7 +641,7 @@
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <a href="https://github.com/N0NVW3/LiteWall/releases/download/android-v1.0.0/LiteWall_v1.0.0.apk" class="btn btn-primary">
-              ⬇ Download APK (v1.0.0)
+              ⬇ Download APK (<span class="android-ver">v1.0.0</span>)
             </a>
             <a href="https://github.com/N0NVW3/LiteWall/releases/tag/android-v1.0.0" target="_blank" rel="noopener" class="btn btn-ghost">
               Android Release Notes
@@ -707,7 +707,7 @@
 
   <footer>
     <div class="container">
-      LiteWall v1.0.1 • All Rights Reserved © 2026 <a href="https://github.com/N0NVW3" target="_blank" rel="noopener">NoName</a> • Free for Personal Use
+      LiteWall <span id="win-version">v1.0.1</span> • All Rights Reserved © 2026 <a href="https://github.com/N0NVW3" target="_blank" rel="noopener">NoName</a> • Free for Personal Use
     </div>
   </footer>
 
@@ -781,5 +781,5 @@
       document.getElementById('ovChips').innerHTML = data.chips.map(c => `<span class="chip">${c}</span>`).join('');
     }
   </script>
-</body>
+  <script>    (function () {      fetch('https://api.github.com/repos/N0NVW3/litewall/releases?per_page=10')        .then(function (r) { return r.ok ? r.json() : null; })        .then(function (releases) {          if (!Array.isArray(releases)) return;          var winRel = releases.find(function (r) {            return !r.draft && !r.prerelease && r.tag_name && !r.tag_name.startsWith('android-');          });          if (winRel) {            var winVer = winRel.tag_name.startsWith('v') ? winRel.tag_name : 'v' + winRel.tag_name;            var winEl = document.getElementById('win-version');            if (winEl) winEl.textContent = winVer;            var exeAsset = (winRel.assets || []).find(function (a) {              return a.name && a.name.toLowerCase().endsWith('.exe');            });            if (exeAsset && exeAsset.browser_download_url) {              document.querySelectorAll('a[href$=".exe"]').forEach(function (a) {                a.href = exeAsset.browser_download_url;              });            }          }          var andRel = releases.find(function (r) {            return !r.draft && !r.prerelease && r.tag_name && r.tag_name.startsWith('android-');          });          if (andRel) {            var andVer = andRel.tag_name.replace(/^android-/, '');            if (!andVer.startsWith('v')) andVer = 'v' + andVer;            var andEl = document.getElementById('android-version');            if (andEl) andEl.textContent = andVer;            document.querySelectorAll('.android-ver').forEach(function (el) {              el.textContent = andVer;            });            var apkAsset = (andRel.assets || []).find(function (a) {              return a.name && a.name.toLowerCase().endsWith('.apk');            });            if (apkAsset && apkAsset.browser_download_url) {              document.querySelectorAll('a[href$=".apk"]').forEach(function (a) {                a.href = apkAsset.browser_download_url;              });            }          }        })        .catch(function () {});    })();  </script></body>
 </html>
