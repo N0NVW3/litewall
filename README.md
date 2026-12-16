@@ -129,3 +129,7 @@ Independent, draggable, opacity-adjustable, click-through-ready desktop widgets:
 
 - ✅ **`LiteWall_Setup.exe` & `LiteWall_v1.0.0.apk`:** Free to download and use for personal use.
 - 🔒 **Source Code:** Proprietary — copying, modifying, or redistributing the source code without permission is not permitted.
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ec4899,50:8b5cf6,100:6366f1&height=100&section=footer" width="100%" />
+</div>
